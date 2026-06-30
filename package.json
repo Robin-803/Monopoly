@@ -1,0 +1,16 @@
+{
+  "name": "crossroads-and-coin",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@11.7.0",
+  "scripts": {
+    "build": "pnpm -r --stream build",
+    "dev": "pnpm --filter @crossroads/game-engine build && concurrently --names engine,server,client --prefix-colors yellow,cyan,magenta \"pnpm --filter @crossroads/game-engine dev\" \"pnpm --filter @crossroads/server dev\" \"pnpm --filter @crossroads/client dev\"",
+    "test": "pnpm --filter @crossroads/game-engine test",
+    "typecheck": "pnpm -r --stream typecheck"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "typescript": "^5.9.2"
+  }
+}
